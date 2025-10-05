@@ -8,6 +8,20 @@
 // Використайте цикл for для перебору елементів масиву.
 // Нумерація елементів повинна починатися з 1 (а не з 0).
 
+// const styles = ['jazz', 'blues'];
+// styles.push('rock-n-roll');
+
+// const index = styles.indexOf('blues');
+// // styles[index] = 'classic';
+// styles.splice(index, 1, 'classic'); // знаходить, видаляє.. 3-те значення - додає замість того що видалив
+
+// function logItems(array) {
+//   for (let i = 0; i < array.length; i++) {
+//     console.log(`${i + 1}-${array[i]}`);
+//   }
+// }
+// logItems(styles);
+
 //-----------------------------------------------
 // Напишіть функцію checkLogin(array), яка:
 // Приймає масив логінів як аргумент.
@@ -16,7 +30,23 @@
 // Якщо ім'я є в масиві – виводить повідомлення через alert: "Welcome, <name>!"
 // Якщо ім'я відсутнє – виводить повідомлення: "User not found".
 
-// const logins = ["Peter", "John", "Igor", "Sasha"];
+// const logins = ['Peter', 'John', 'Igor', 'Sasha'];
+
+// function checkLogin(array) {
+//   const login = prompt('Enter login');
+//   const logLower = login.toLowerCase();
+//   const arrayLower = [];
+
+//   for (let i = 0; i < array.length; i++) {
+//     arrayLower.push(array[i].toLowerCase());
+//   }
+
+//   arrayLower.includes(logLower)
+//     ? alert(`Welcome, ${login}!`)
+//     : alert(`User not found`);
+// }
+
+// checkLogin(logins);
 
 //--------------------------------------------------------
 // Напишіть функцію caclculateAverage(),
@@ -24,15 +54,39 @@
 // аргументів і повертає їхнє середнє значення.
 // Додайте перевірку, що аргументи - це числа.
 
+// function caclculateAverage() {
+//   let sum = 0;
+//   let i = 0;
+//   for (const arg of arguments) {
+//     if (typeof arg === 'number') {
+//       sum += arg;
+//       i++;
+//     }
+//   }
+//   return sum / i;
+// }
+
+// console.log(caclculateAverage(12, 48, true));
+
 //-----------------------------------------------------
 // Напишіть функцію, яка сумуватиме сусідні числа
 // і пушитиме їх в новий масив.
 
-// const someArr = [22, 11, 34, 5, 12, 13, 14, 15];
+const someArr = [22, 11, 34, 5, 12, 13, 14, 15];
 
 // уточнення: складати необхідно перше число з другим, потім друге - з третім,
 // третє - з четвертим і так до кінця.
 // В результаті функція має повертати масив [33, 45, 39, 17, 25, 27, 29].
+
+// function sumNu(arr) {
+//   const result = [];
+//   for (let i = 0; i < arr.length - 1; i++) {
+//     result.push(arr[i] + arr[i + 1]);
+//   }
+//   return result;
+// }
+
+// console.log(sumNu(someArr)); //[33, 45, 39, 17, 25, 27, 29]
 
 //--------------------------------------------------------------
 // Напишіть функцію findSmallestNumber(numbers),
@@ -43,6 +97,18 @@
 
 // const numbers = [2, 5, 35, 56, 12, 24, 7, 80, 3];
 
+// function findSmallestNumber(numbers) {
+//   if (!Array.isArray(numbers)) {
+//     return 'Sory, it is not an array!';
+//   }
+//   if (numbers.length === 0) {
+//     return 'Array is empty';
+//   }
+//   return Math.min(...numbers);
+// }
+
+// console.log(findSmallestNumber(numbers));
+
 //----------------------------------------------------------------------------
 // Напишіть функцію findLongestWord(string), яка
 // приймає довільний рядок, що складається лише зі слів, розділених
@@ -50,6 +116,19 @@
 
 // Скористайтесь цим прикладом виклику функції для перевірки її роботи:
 // console.log(findLongestWord("London is the capital of Great Britain")); // 'capital'
+
+// function findLongestWord(string) {
+//   const strArr = string.split(' ');
+//   let longestWord = '';
+//   for (const long of strArr) {
+//     if (long.length > longestWord.length) {
+//       longestWord = long;
+//     }
+//   }
+//   return longestWord;
+// }
+
+// console.log(findLongestWord('London is the capital of Great Britain')); // 'capital'
 
 //------------------------------------------------------
 // Напишіть скрипт, який для об'єкту user, послідовно:
@@ -60,11 +139,20 @@
 // '<ключ>:<значення>' використовуя Object.keys() та for...of
 
 // const user = {
-//     name: "John",
-//     age: 20,
-//     hobby: "tenis",
-//     premium: true,
-//   };
+//   name: 'John',
+//   age: 20,
+//   hobby: 'tenis',
+//   premium: true,
+// };
+
+// user.mood = 'happy';
+// user.hobby = 'skydiving';
+// user.premium = false;
+
+// const arrKeys = Object.keys(user);
+// for (const key of arrKeys) {
+//   console.log(`${key}:${user[key]}`);
+// }
 
 //----------------------------------------------------------------
 // Є об'єкт, в якому зберігаються зарплати команди
@@ -73,10 +161,19 @@
 // Якщо об'єкт salaries пустий, то результат має бути 0
 
 // const salaries = {
-//     Mango: 100,
-//     Poly: 160,
-//     Ajax: 1470,
-//   };
+//   Mango: 100,
+//   Poly: 160,
+//   Ajax: 1470,
+// };
+
+// let sum = 0;
+
+// const valArray = Object.values(salaries);
+// for (const value of valArray) {
+//   sum += value;
+// }
+
+// console.log(sum);
 
 //--------------------------------------------------------------------
 // Створіть об'єкт calculator з наступними методами:
@@ -87,6 +184,29 @@
 
 // Якщо вказані властивості в обʼєкті відсутні (тобто метод exist повертає false),
 // методи sum і mult мають повертати рядок 'No such propeties'
+
+// const calculator = {
+//   read(a, b) {
+//     this.valueA = a;
+//     this.valueB = b;
+//   },
+//   sum() {
+//     if (this.exist) return this.valueA + this.valueB;
+//   },
+//   mult() {
+//     if (this.exist) return this.valueA * this.valueB;
+//   },
+//   exist() {
+//     if (this.valueA !== undefined && this.valueB !== undefined) {
+//       return false;
+//     } else {
+//       return true;
+//     }
+//   },
+// };
+// calculator.read(5, 8);
+// console.log(calculator.mult());
+// console.log(calculator);
 
 //---------------------------------------------
 // Напишіть функцію calcTotalPrice(fruits, fruitName),
